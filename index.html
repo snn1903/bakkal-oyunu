@@ -1,0 +1,74 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Karşı Komşu Bakkallar</title>
+<meta name="claude:search" content="Türkçe iki bakkal oyunu. Bilgisayar rakibine karşı fiyatı koru ya da indirim yap; mahkûm ikilemi, Nash dengesi ve tekrarlı oyun. El çizimi karakterler.">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#333;--soft:#eee;--r:#e0524f;--b:#5b97d8;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#202226;--ink:#eee;--soft:#33363c}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#202226;--ink:#eee;--soft:#33363c}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Trebuchet MS",sans-serif;text-align:center}
+main{max-width:620px;margin:auto;padding:20px 16px}h1{font-size:28px;margin:0 0 8px}
+button{font:inherit;color:var(--ink);background:var(--bg);border:3px solid var(--ink);border-radius:14px 9px 15px 8px;padding:10px 20px;margin:6px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--b)}
+.stage{display:flex;justify-content:space-around;align-items:end;border-bottom:4px solid var(--ink)}
+table{margin:12px auto;border-collapse:collapse;font-size:15px}td,th{border:2px solid var(--ink);padding:4px 10px}
+#msg{min-height:3em;background:var(--soft);padding:10px;border-radius:10px}
+.stage{justify-content:space-between}.stage>svg{width:16%;height:auto;flex:none;transition:transform .5s ease-in-out}
+.isik i{display:inline-block;width:10px;height:10px;border-radius:50%;border:2px solid var(--ink);margin:0 4px}
+.yan .isik i{background:#ffd400;box-shadow:0 0 10px 4px #ffd400;animation:yak .25s 4 alternate}.yan{box-shadow:0 0 22px #ffd400}@keyframes yak{to{opacity:.25}}
+@media(max-width:480px){.dolap{font-size:11px}}
+.dolap{flex:none;width:46%;box-sizing:border-box;border:5px solid var(--ink);border-bottom:0;border-radius:16px 14px 0 0;padding:6px;background:var(--soft);font-size:14px}
+.raf{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:4px}
+.raf div{border:3px solid var(--ink);border-radius:6px;padding:6px 2px;background:var(--bg)}
+.raf b{display:block;font-size:20px}.raf div.on{background:#ffe566;color:#333}
+</style></head><body><main>
+<h1>Karşı Komşu Bakkallar</h1><div id="app"></div></main>
+<script>
+const $=id=>document.getElementById(id);
+function man(c,m){const mouth={n:'M-14 16H14',h:'M-16 12Q0 32 16 12',a:'M-14 24Q0 10 14 24',s:'M-12 20L14 15',u:'M-10 20Q0 12 10 20'}[m];
+return `<svg viewBox="-80 -90 160 270" width="120" height="202" aria-hidden="true"><g stroke="#333" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="#fff"><path d="M-20 62L-26 172H-8M20 62L26 172H8M-32 58L-66 108M32 58L66 108" fill="none"/><path d="M-28 52H28L40 140H-40Z" fill="${c}"/><circle r="56"/>${m=='u'?'<path d="M-32-23L-12-32M32-23L12-32"/>':''}${m=='s'?`<path d="M-30-17H-9M10-17H31"/><circle cx="${c=='#e0524f'?-15:-25}" cy="-11" r="4" fill="#333"/><circle cx="${c=='#e0524f'?25:15}" cy="-11" r="4" fill="#333"/>`:'<circle cx="-20" cy="-12" r="4" fill="#333"/><circle cx="20" cy="-12" r="4" fill="#333"/>'}${m=='a'?'<path d="M-34-34L-12-24M34-34L12-24"/>':''}<path d="M0 0Q-14-10-30 6Q-12 6 0 0Q12 6 30 6Q14-10 0 0Z" fill="#555"/><path d="${mouth}" fill="none"/><path d="M-50-34Q-46-82 6-80Q48-76 52-40L74-30Q20-44-50-34Z" fill="${c}"/></g></svg>`}
+const bots={
+"Kısasa kısas":h=>h.length?h.at(-1):'K',
+"Kinci":h=>h.includes('I')?'I':'K',
+"Affedici":h=>h.slice(-2).join('')=='II'?'I':'K',
+"Hep indirimci":()=>'I',
+"Hep koruyan":()=>'K'};
+const pay={KK:[50,50],KI:[20,70],IK:[70,20],II:[30,30]},ad={K:'korudu',I:'indirdi'};
+let g;
+function dolap(on){const c=(k,t)=>`<div class="${on.includes(k)?'on':''}">${t}<span style="display:block">Sen: <strong>${pay[k][0]}</strong></span><span style="display:block">Rakip: <strong>${pay[k][1]}</strong></span></div>`;
+return `<div class="dolap"><div class="isik"><i></i><i></i><i></i><i></i><i></i></div>🥤 <b>İçecek dolabı</b><br>Kim kaç puan alır?<div class="raf">${c('KK','İkiniz de korudunuz')}${c('KI','Sen korudun, rakip indirdi')}${c('IK','Sen indirdin, rakip korudu')}${c('II','İkiniz de indirdiniz')}</div></div>`}
+function sahne(a,b,on){return `<div class="stage">${man('#e0524f',a)}${dolap(on)}${man('#5b97d8',b)}</div>`}
+function ders(y,sec){const on=y=='I'?['KI','II']:['KK','IK'];
+const soru=y=='I'?'Diyelim rakip fiyatı indirdi. Sen ne yaparsın?':'Peki rakip fiyatı korudu. Şimdi ne yaparsın?';
+let alt=`<button onclick="ders('${y}','K')">Fiyatı koru</button><button onclick="ders('${y}','I')">Fiyatı indir</button>`,m=soru;
+if(sec){m=`${sec=='I'?'Fiyatı indirirsen':'Fiyatı korursan'} ${pay[sec+y][0]} puan alırsın. `+(y=='I'?'İndirmek daha kazançlı: 30, 20’den büyük.':'Yine indirmek daha kazançlı: 70, 50’den büyük.');
+if(y=='K')m+=' İkiniz de böyle düşünürse 30 | 30 olur (Nash dengesi). Oysa ikiniz de koruyabilseydiniz 50 | 50 alırdınız.';
+alt=y=='I'?`<button onclick="ders('K')">Devam et</button>`:`<button onclick="menu()">Oyuna geç</button>`}
+$('app').innerHTML=sahne('n','n',sec?[sec+y]:on)+`<p id="msg" aria-live="polite">${m}</p>`+alt}
+function menu(){$('app').innerHTML=`<p>Sen kırmızı bakkalsın, rakibin mavi bakkal. İkiniz de aynı anda, gizlice seçiyorsunuz: fiyatı korumak mı, indirmek mi?</p>
+${sahne('n','n',[])}
+<button onclick="ders('I')">Önce nasıl oynanır?</button><br><button onclick="start('tek')">Tek tur</button><button onclick="start('tekrar')">Tekrarlı oyun</button><button onclick="start('hata')">Tekrarlı ve hatalı</button>`}
+function tablo(){return `<table><tr><th>Sen \\ Rakip</th><th>Korur</th><th>İndirir</th></tr><tr><th>Korursun</th><td>50, 50</td><td>20, 70</td></tr><tr><th>İndirirsin</th><td>70, 20</td><td>30, 30</td></tr></table>`}
+function start(mode){const k=Object.keys(bots);g={mode,bot:mode=='tek'?"Hep indirimci":k[Math.random()*k.length|0],me:[],it:[],s:0,t:0,done:false,msg:mode=='tek'?'Bu rakibi bir daha görmeyeceksin.':mode=='hata'?'Her seçim %5 olasılıkla ters uygulanabilir.':'Her turdan sonra oyun %85 olasılıkla sürer (en çok 20 tur).'};draw('n','n')}
+function draw(a,b){const n=g.me.length;$('app').innerHTML=`<p>Sen: <b>${g.s}</b>  Rakip: <b>${g.t}</b>  Oynanan tur: ${n}</p>
+${sahne(a,b,g.me.length?[g.me.at(-1)+g.it.at(-1)]:[])}<p id="msg" aria-live="polite">${g.msg}</p>`+(g.done?sonuc():`<button onclick="play('K')">Fiyatı koru</button><button onclick="play('I')">Fiyatı indir</button>`)}
+function play(c){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return sonucla(c);
+const app=$('app'),[l,d,r]=app.querySelector('.stage').children,box=e=>e.getBoundingClientRect();
+app.querySelectorAll('button').forEach(b=>b.disabled=true);
+l.style.transform=`translateX(${box(d).left-box(l).right+8}px)`;r.style.transform=`translateX(${box(d).right-box(r).left-8}px)`;
+setTimeout(()=>d.classList.add('yan'),500);setTimeout(()=>sonucla(c),1600)}
+function sonucla(c){const flip=x=>g.mode=='hata'&&Math.random()<.05?(x=='K'?'I':'K'):x;
+const want=bots[g.bot](g.me),x=flip(c),y=flip(want),[p,q]=pay[x+y];
+g.me.push(x);g.it.push(y);g.s+=p;g.t+=q;
+g.msg=`Sen fiyatı ${x=='K'?'korudun':'indirdin'}, rakip ${ad[y]}. Sen +${p}, rakip +${q} puan.`+(x!=c?' Senin seçimin yanlışlıkla ters gitti.':'')+(y!=want?' Rakibin seçimi yanlışlıkla ters gitti.':'');
+g.done=g.mode=='tek'||g.me.length>=20||Math.random()>.85;
+const m=(a,b)=>b=='K'?'h':a=='K'?'a':'n';const look=(h,d)=>h.slice(-3).join('')=='III'?'u':h.slice(-2).join('')=='II'?'s':d;draw(look(g.it,m(x,y)),look(g.me,m(y,x)))}
+function sonuc(){const n=g.me.length;return `<h2>Oyun bitti</h2><p>Rakibin stratejisi: <b>${g.mode=='tek'?'Nash oyuncusu (indirim)':g.bot}</b>.<br>Puanın ${g.s}. Her tur (İndirim, İndirim) Nash sonucu oynansaydı ${30*n}, sürekli işbirliğiyle ${50*n} olurdu.<br>Fiyatı koruduğun tur: ${g.me.filter(v=>v=='K').length}/${n}</p><button onclick="start('${g.mode}')">Yeniden oyna</button><button onclick="menu()">Başa dön</button>`}
+function ag(){const n=[[30,40],[105,95],[170,30],[245,80],[320,25],[390,90],[455,40],[520,100],[575,35]];
+return `<svg viewBox="0 0 600 135" width="100%" aria-hidden="true"><g stroke="currentColor" opacity=".18">${n.map((p,i)=>n.slice(i+1,i+4).map(q=>`<path d="M${p}L${q}"/>`).join('')).join('')}</g>${n.map(([x,y],i)=>`<g transform="translate(${x} ${y})" stroke="#777" stroke-width="2.5" fill="#fff"><path d="M-5 15L-8 32M5 15L8 32"/><circle r="17"/><circle cx="-6" cy="-2" r="1.5"/><circle cx="6" cy="-2" r="1.5"/><path d="M-16-8Q-12-25 4-23Q15-21 16-10L23-7Q6-13-16-8Z" fill="${i%2?'#5b97d8':'#e0524f'}"/></g>`).join('')}</svg>`}
+function giris(){$('app').innerHTML=ag()+`<p>Bir mahallede huzur, tek bir fiyat etiketiyle bozuldu.</p>
+<p>İki bakkal yıllarca karşı karşıya satış yaptı. Selamlaştılar, birbirlerine bozuk para verdiler. Sonra bir sabah biri fiyatları indirdi.</p>
+<p><b>Komşular neden rakibe dönüşür?<br>Ve rakipler birbirine nasıl yeniden güvenir?</b></p>
+<p><b>Oyun teorisi</b> bunu anlamamıza yardım edebilir.</p>
+<button onclick="menu()">…hadi bir oyun oynayalım →</button>`+ag()}
+giris();
+</script></body></html>
