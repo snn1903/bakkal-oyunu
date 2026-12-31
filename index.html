@@ -103,17 +103,17 @@ const bots={
 "Hep koruyan":()=>'K'};
 const pay={KK:[50,50],KI:[20,70],IK:[70,20],II:[30,30]},ad={K:'korudu',I:'indirdi'};
 function dolap(on){const raf=(k,t,i)=>`<div class="raf${on.includes(k)?' on':''}"><div>${t}</div><div>Sen <b>${pay[k][0]}</b> · Rakip <b>${pay[k][1]}</b></div></div>`;
-return `<div class="dolap"><div class="isik"><i></i><i></i><i></i><i></i><i></i></div><div class="cam">${raf('KK','İkiniz de korudunuz',0)}${raf('KI','Sen korudun, rakip indirdi',1)}${raf('IK','Sen indirdin, rakip korudu',2)}${raf('II','İkiniz de indirdiniz',3)}</div><div class="taban"></div></div>`}
+return `<div class="dolap"><div class="isik"><i></i><i></i><i></i><i></i><i></i></div><div class="cam">${raf('KK','İkiniz de korudunuz',0)}${raf('KI','Sen korudun, rakip bakkal indirdi',1)}${raf('IK','Sen indirdin, rakip bakkal korudu',2)}${raf('II','İkiniz de indirdiniz',3)}</div><div class="taban"></div></div>`}
 function sahne(a,b,on,k){return `<div class="stage">${man('#e0524f',a)}${dolap(on)}${man(k?T[k].c:'#5b97d8',b,k)}</div>`}
 function ders(y,sec){let on=[],m,alt;
-if(!y){m='Sen ve karşıdaki bakkal aynı ürünü satıyorsunuz. Her turda ikiniz de, birbirinizi görmeden, iki şeyden birini seçiyorsunuz:<br><b>Fiyatı korumak:</b> İkiniz de korursanız iyi para kazanırsınız.<br><b>Fiyatı indirmek:</b> Rakibin müşterilerini kendine çekersin.<br>Ortadaki dolabın dört rafı, olabilecek dört sonucu ve puanları gösteriyor.';
+if(!y){m='Sen ve karşı caddedeki bakkal aynı ürünü satıyorsunuz. Her turda ikiniz de, birbirinizi görmeden, iki şeyden birini seçiyorsunuz:<br><b>Fiyatı korumak:</b> İkiniz de korursanız iyi para kazanırsınız.<br><b>Fiyatı indirmek:</b> Rakibin müşterilerini kendine çekersin.<br>Ortadaki dolabın dört rafı, olabilecek dört sonucu ve puanları gösteriyor.';
 alt=`<button onclick="ders('I')">Bir deneyelim</button>`}
 else{on=y=='I'?['KI','II']:['KK','IK'];
-if(!sec){m=(y=='I'?'<b>Diyelim rakip fiyatı indirdi.</b>':'<b>Bu kez diyelim rakip fiyatı korudu.</b>')+'<br>Sarı raflara bak. Sen ne yaparsın?';
+if(!sec){m=(y=='I'?'<b>Diyelim rakip bakkal fiyatı indirdi.</b>':'<b>Bu kez diyelim rakip bakkal fiyatı korudu.</b>')+'<br>Sarı raflara bak. Sen ne yaparsın?';
 alt=`<button onclick="ders('${y}','K')">Fiyatı koru</button><button onclick="ders('${y}','I')">Fiyatı indir</button>`}
-else if(y=='I'){m=(sec=='I'?'Doğru tercih!':'İyi niyetlisin, ama bu sana pahalıya patlar.')+'<br>Rakip indirirken sen korursan müşterilerin ona gider: sen 20, o 70 puan alır. Sen de indirirsen ikiniz de 30 puan alırsınız. 30, 20’den büyük.<br><b>Öyleyse indirmelisin.</b>';
-alt=`<button onclick="ders('K')">Peki ya rakip korursa?</button>`}
-else{m=(sec=='I'?'Biraz acımasız, ama puan olarak doğru!':'Dostça bir seçim, ama daha fazlasını alabilirdin.')+'<br>İkiniz de korursanız 50’şer puan alırsınız. O korurken sen indirirsen sen 70, o 20 puan alır. 70, 50’den büyük.<br><b>Öyleyse yine indirmelisin.</b><br><br>İşte ikilem burada: Rakip ne yaparsa yapsın indirmek sana daha kazançlı. Ama o da böyle düşünürse ikiniz de 30’da kalırsınız. Buna <b>Nash dengesi</b> denir: kimse tek başına seçimini değiştirerek daha fazla kazanamaz. Oysa birbirinize güvenseydiniz 50’şer alırdınız.';
+else if(y=='I'){m=(sec=='I'?'Doğru tercih!':'İyi niyetlisin, ama bu sana pahalıya patlar.')+'<br>Rakip bakkal indirirken sen korursan müşterilerin ona gider: sen 20, o 70 puan alır. Sen de indirirsen ikiniz de 30 puan alırsınız. 30, 20’den büyük.<br><b>Öyleyse indirmelisin.</b>';
+alt=`<button onclick="ders('K')">Peki ya rakip bakkal korursa?</button>`}
+else{m=(sec=='I'?'Biraz acımasız, ama puan olarak doğru!':'Dostça bir seçim, ama daha fazlasını alabilirdin.')+'<br>İkiniz de korursanız 50’şer puan alırsınız. O korurken sen indirirsen sen 70, o 20 puan alır. 70, 50’den büyük.<br><b>Öyleyse yine indirmelisin.</b><br><br>İşte ikilem burada: Rakip bakkal ne yaparsa yapsın indirmek sana daha kazançlı. Ama o da böyle düşünürse ikiniz de 30’da kalırsınız. Buna <b>Nash dengesi</b> denir: kimse tek başına seçimini değiştirerek daha fazla kazanamaz. Oysa birbirinize güvenseydiniz 50’şer alırdınız.';
 alt=`<button onclick="start(false)">…peki birden fazla kez oynarsak? →</button>`}}
 $('app').innerHTML=sahne('n','n',on)+`<p id="msg" aria-live="polite">${m}</p>`+alt}
 function menu(){$('app').innerHTML=`<p>Sen kırmızı bakkalsın. Sırayla <b>5 farklı rakiple</b>, her biriyle <b>5 tur</b> oynayacaksın. İkiniz de gizlice seçiyorsunuz: fiyatı korumak mı, indirmek mi?</p>
@@ -122,7 +122,7 @@ ${sahne('n','n',[])}
 const K=Object.keys(T);
 let g;
 function start(hata){isaretle(2);g={hata,i:0,s:0,puan:[]};rakip()}
-function rakip(){Object.assign(g,{bot:K[g.i],me:[],it:[],t:0,m:0,msg:g.hata?'Yeni rakip. Her seçim %5 olasılıkla ters gidebilir.':'Yeni rakip geldi. Bakalım nasıl oynuyor?'});draw('n','n')}
+function rakip(){Object.assign(g,{bot:K[g.i],me:[],it:[],t:0,m:0,msg:g.hata?'Yeni rakip. Her seçim %5 olasılıkla ters gidebilir.':'Yeni rakip bakkal geldi. Bakalım nasıl oynuyor?'});draw('n','n')}
 function draw(a,b){const n=g.me.length,son=n==5;const satir=[0,1,2,3,4].map(i=>{const p=i<n?pay[g.me[i]+g.it[i]]:['',''];return `<tr><td>${i+1}. tur</td><td>${p[0]}</td><td>${p[1]}</td></tr>`}).join('');
 $('app').innerHTML=`<div class="defter"><div class="baslik"> Veresiye Defteri<br>Rakip Bakkal ${g.i+1}/5</div>
 <table><tr><th>Tur</th><th>Sen</th><th>Rakip Bakkal</th></tr>${satir}<tr class="top"><td>Bu maç</td><td>${g.m}</td><td>${g.t}</td></tr></table>
