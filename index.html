@@ -61,7 +61,7 @@ alt=`<button onclick="ders('K')">Peki ya rakip korursa?</button>`}
 else{m=(sec=='I'?'Biraz acımasız, ama puan olarak doğru!':'Dostça bir seçim, ama daha fazlasını alabilirdin.')+'<br>İkiniz de korursanız 50’şer puan alırsınız. O korurken sen indirirsen sen 70, o 20 puan alır. 70, 50’den büyük.<br><b>Öyleyse yine indirmelisin.</b><br><br>İşte ikilem burada: Rakip ne yaparsa yapsın indirmek sana daha kazançlı. Ama o da böyle düşünürse ikiniz de 30’da kalırsınız. Buna <b>Nash dengesi</b> denir: kimse tek başına seçimini değiştirerek daha fazla kazanamaz. Oysa birbirinize güvenseydiniz 50’şer alırdınız.';
 alt=`<button onclick="start(false)">…peki birden fazla kez oynarsak? →</button>`}}
 $('app').innerHTML=sahne('n','n',on)+`<p id="msg" aria-live="polite">${m}</p>`+alt}
-function menu(){$('app').innerHTML=`<p>Sen kırmızı bakkalsın. Sırayla <b>5 farklı rakiple</b>, her biriyle <b>5 tur</b> oynayacaksın. İkiniz de gizlice seçiyorsunuz: fiyatı korumak mı, indirmek mi?</p>
+function menu(){$('app').innerHTML=`<p>Sen kırmızı bakkalsın. Sırayla <b>5 farklı rakip bakkalla</b>, her biriyle <b>5 tur</b> oynayacaksın. İkiniz de gizlice seçiyorsunuz: fiyatı korumak mı, indirmek mi?</p>
 ${sahne('n','n',[])}
 <button onclick="ders()">Önce nasıl oynanır?</button><br><button onclick="start(false)">Oyuna başla</button><button onclick="start(true)">Hatalı oyna (%5)</button>`}
 const K=Object.keys(T);
