@@ -124,7 +124,7 @@ let g;
 function start(hata){isaretle(2);g={hata,i:0,s:0,puan:[]};rakip()}
 function rakip(){Object.assign(g,{bot:K[g.i],me:[],it:[],t:0,m:0,msg:g.hata?'Yeni rakip. Her seçim %5 olasılıkla ters gidebilir.':'Yeni rakip geldi. Bakalım nasıl oynuyor?'});draw('n','n')}
 function draw(a,b){const n=g.me.length,son=n==5;const satir=[0,1,2,3,4].map(i=>{const p=i<n?pay[g.me[i]+g.it[i]]:['',''];return `<tr><td>${i+1}. tur</td><td>${p[0]}</td><td>${p[1]}</td></tr>`}).join('');
-$('app').innerHTML=`<div class="defter"><div class="baslik">📒 Veresiye Defteri<br>Rakip Bakkal ${g.i+1}/5</div>
+$('app').innerHTML=`<div class="defter"><div class="baslik"> Veresiye Defteri<br>Rakip Bakkal ${g.i+1}/5</div>
 <table><tr><th>Tur</th><th>Sen</th><th>Rakip Bakkal</th></tr>${satir}<tr class="top"><td>Bu maç</td><td>${g.m}</td><td>${g.t}</td></tr></table>
 <div>Toplam puanın: <b class="kalem">${g.s}</b></div></div>
 ${sahne(a,b,n?[g.me.at(-1)+g.it.at(-1)]:[],g.bot)}<p id="msg" aria-live="polite">${g.msg}</p>`+(son?`<button onclick="ileri()">${g.i<4?'Sıradaki rakip':'Sonucu gör'}</button>`:`<button onclick="play('K')">Fiyatı koru</button><button onclick="play('I')">Fiyatı indir</button>`)}
@@ -167,7 +167,7 @@ function sonuc(){$('app').innerHTML=`<p>Güvenin gelişmesi için üç şey gere
 <div class="ders"><span>🤝</span><p><b style="color:#b89400">2. Kazan-kazan olasılığı</b>İki tarafın birden daha iyi duruma gelebileceği bir oyun olmalı.</p></div>
 <div class="ders"><span>💬</span><p><b style="color:#e0524f">3. Az yanlış anlaşılma</b>Hata çoksa güven çöker. Az hata varsa biraz affedici olmak kazandırır.</p></div>
 <button onclick="git(5)">…son sayfa →</button>`}
-function emek(){$('app').innerHTML=`<p>Hazırlayan</p><h2>[Adınız]</h2>
+function emek(){$('app').innerHTML=`<p>Hazırlayan</p><h2>Sinan BEDİR</h2>
 <p>Esin kaynağı: Nicky Case, <a style="color:var(--r)" href="https://ncase.me/trust/">The Evolution of Trust</a></p>
 <p>Kuramsal temel: Robert Axelrod, <i>The Evolution of Cooperation</i> (1984)</p><button onclick="git(0)">Başa dön</button>`}
 document.body.insertAdjacentHTML('beforeend',`<div id="fon" aria-hidden="true"></div>
