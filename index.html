@@ -123,14 +123,14 @@ function dolap(on){const raf=(k,t,i)=>`<div class="raf${on.includes(k)?' on':''}
 return `<div class="dolap"><div class="isik"><i></i><i></i><i></i><i></i><i></i></div><div class="cam">${raf('KK','İkiniz de korudunuz',0)}${raf('KI','Sen korudun, rakip indirdi',1)}${raf('IK','Sen indirdin, rakip korudu',2)}${raf('II','İkiniz de indirdiniz',3)}</div><div class="taban"></div></div>`}
 function sahne(a,b,on,k){return `<div class="stage">${man('#e0524f',a)}${dolap(on)}${man(k?T[k].c:'#5b97d8',b,k)}</div>`}
 function ders(y,sec){let on=[],m,alt;
-if(!y){m='Sen ve karşıdaki bakkal aynı ürünü satıyorsunuz. Her turda ikiniz de, birbirinizi görmeden, iki şeyden birini seçiyorsunuz:<br><b>Fiyatı korumak:</b> İkiniz de korursanız iyi para kazanırsınız.<br><b>Fiyatı indirmek:</b> Rakibin müşterilerini kendine çekersin.<br>Ortadaki dolabın dört rafı, olabilecek dört sonucu ve puanları gösteriyor.';
+if(!y){m='Sen ve karşı caddedeki bakkal aynı ürünü satıyorsunuz. Her turda ikiniz de, birbirinizi görmeden, iki fiyat politikasından birini seçiyorsunuz:<br><b>Fiyatı korumak:</b> İkiniz de fiyatları korursanız eşit puan kazanırsınız.<br><b>Fiyatı indirmek:</b> Rakip bakkalın müşterilerini kendine çekersin.<br>Ortadaki dolabın dört rafı, olabilecek dört sonucu ve puanları gösteriyor.';
 alt=`<button onclick="ders('I')">Bir deneyelim</button>`}
 else{on=y=='I'?['KI','II']:['KK','IK'];
-if(!sec){m=(y=='I'?'<b>Diyelim rakip fiyatı indirdi.</b>':'<b>Bu kez diyelim rakip fiyatı korudu.</b>')+'<br>Sarı raflara bak. Sen ne yaparsın?';
+if(!sec){m=(y=='I'?'<b>Diyelim rakip bakkal fiyatı indirdi.</b>':'<b>Bu kez diyelim rakip bakkal fiyatı korudu.</b>')+'<br>Sarı raflara bak. Sen nasıl fiyat politikası izlersin?';
 alt=`<button onclick="ders('${y}','K')">Fiyatı koru</button><button onclick="ders('${y}','I')">Fiyatı indir</button>`}
-else if(y=='I'){m=(sec=='I'?'Doğru tercih!':'İyi niyetlisin, ama bu sana pahalıya patlar.')+'<br>Rakip indirirken sen korursan müşterilerin ona gider: sen 20, o 70 puan alır. Sen de indirirsen ikiniz de 30 puan alırsınız. 30, 20’den büyük.<br><b>Öyleyse indirmelisin.</b>';
-alt=`<button onclick="ders('K')">Peki ya rakip korursa?</button>`}
-else{m=(sec=='I'?'Biraz acımasız, ama puan olarak doğru!':'Dostça bir seçim, ama daha fazlasını alabilirdin.')+'<br>İkiniz de korursanız 50’şer puan alırsınız. O korurken sen indirirsen sen 70, o 20 puan alır. 70, 50’den büyük.<br><b>Öyleyse yine indirmelisin.</b><br><br>İşte ikilem burada: Rakip ne yaparsa yapsın indirmek sana daha kazançlı. Ama o da böyle düşünürse ikiniz de 30’da kalırsınız. Buna <b>Nash dengesi</b> denir: kimse tek başına seçimini değiştirerek daha fazla kazanamaz. Oysa birbirinize güvenseydiniz 50’şer alırdınız.';
+else if(y=='I'){m=(sec=='I'?'Doğru tercih!':'İyi niyetlisin, ama bu sana pahalıya patlar.')+'<br>Rakip bakkal indirirken sen fiyatını korursan müşterilerin ona gider: sen 20, o 70 puan alır. Sen de fiyatları indirirsen ikiniz de 30 puan alırsınız. 30, 20’den büyük.<br><b>Öyleyse fiyatları indirmelisin.</b>';
+alt=`<button onclick="ders('K')">Peki ya rakip bakkal korursa?</button>`}
+else{m=(sec=='I'?'Biraz acımasız, ama puan olarak doğru!':'Dostça bir seçim, ama daha fazlasını alabilirdin.')+'<br>İkiniz de fiyatları korursanız 50’şer puan alırsınız. Rakip bakkal fiyatını korurken sen indirirsen sen 70, o 20 puan alır. 70, 50’den büyük.<br><b>Öyleyse yine fiyatları indirmelisin.</b><br><br>İşte ikilem burada: Rakip ne yaparsa yapsın fiyatı indirmek sana daha kazançlı. Ama o da böyle düşünürse ikiniz de 30’da kalırsınız. Buna <b>Nash dengesi</b> denir: kimse tek başına seçimini değiştirerek daha fazla kazanamaz. Oysa birbirinize güvenseydiniz 50’şer alırdınız.';
 alt=`<button onclick="start(false)">…peki birden fazla kez oynarsak? →</button>`}}
 $('app').innerHTML=sahne('n','n',on)+`<p id="msg" aria-live="polite">${m}</p>`+alt}
 function menu(){$('app').innerHTML=`<p>Sen kırmızı bakkalsın. Sırayla <b>5 farklı rakiple</b>, her biriyle <b>3 ile 7 tur arası</b> oynayacaksın. Maçın ne zaman biteceğini bilmiyorsun. İkiniz de gizlice seçiyorsunuz: fiyatı korumak mı, indirmek mi?</p>
@@ -173,7 +173,9 @@ const soz={
 "Hep koruyan":'Komşuyuz biz. Ne olursa olsun fiyatımı korurum.'};
 function tanit(){g.boy=g.boy||[];isaretle(3);const[az,cok]=sinir();$('app').innerHTML=`<p>Toplam puanın</p><p style="font-size:64px;margin:0"><b>${g.s}</b></p>`+(g.hata?'':`<p>Alınabilecek en düşük puan ${az}, en yüksek puan ${cok}.</p>`)+`<h2>Kimlerle oynadın?</h2>`+liste()+`<button onclick="menu()">Yeniden oyna</button><button onclick="git(4)">Peki ne öğrendik? →</button>`;scrollTo(0,0)}
 function giris(){$('app').innerHTML=`<div class="kart"><p>Bir mahallede huzur, tek bir fiyat etiketiyle bozuldu.</p>
-<p>İki bakkal yıllarca karşı karşıya satış yaptı. Selamlaştılar, birbirlerine bozuk para verdiler. Sonra bir sabah biri fiyatları indirdi.</p>
+<p>Caddenin iki yakasında birbirine bakan iki bakkal dükkanı. Biri senin dükkanın, diğeri tam karşısındaki komşun. Yıllarca aynı ürünü, aynı fiyattan sattınız. Sabahları selamlaştınız, gerektiğinde birbirinize bozuk para verdiniz.</p>
+<p><b>Sonra bir sabah biri fiyatları indirdi.</b></p>
+<p><b>Artık farkı yaratan ne rafın yeri, ne de vitrinin ışığı—sadece kimin etiketleri önce değiştireceği.</b></p>
 <p><b>Komşular neden rakibe dönüşür?<br>Ve rakipler birbirine nasıl yeniden güvenir?</b></p>
 <p><b>Oyun teorisi</b> bunu anlamamıza yardım edebilir.</p>
 <button onclick="git(1)">…hadi bir oyun oynayalım →</button></div>`}
