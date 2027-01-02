@@ -141,7 +141,7 @@ let g;
 function start(hata){isaretle(2);g={hata,i:0,s:0,puan:[]};rakip()}
 function rakip(){Object.assign(g,{N:3+Math.random()*5|0,bot:K[g.i],me:[],it:[],t:0,m:0,msg:g.hata?'Yeni rakip. Her seçim %5 olasılıkla ters gidebilir.':'Yeni rakip bakkal geldi. Bakalım nasıl bir fiyat politikası izliyor?'});draw('n','n')}
 function draw(a,b){const n=g.me.length,son=n==g.N;const satir=Array.from({length:son?n:n+1},(_,i)=>i).map(i=>{const p=i<n?pay[g.me[i]+g.it[i]]:['?','?'];return `<tr><td>${i+1}. tur</td><td>${p[0]}</td><td>${p[1]}</td></tr>`}).join('')+`<tr><td colspan="3" style="text-align:center">${son?'Maç bitti: '+n+' tur sürdü':'… kaç tur süreceği belli değil'}</td></tr>`;
-$('app').innerHTML=`<div class="defter"><div class="baslik">📒 Veresiye Defteri<br>Rakip Bakkal ${g.i+1}/5</div>
+$('app').innerHTML=`<div class="defter"><div class="baslik"> Veresiye Defteri<br>Rakip Bakkal ${g.i+1}/5</div>
 <table><tr><th>Tur</th><th>Sen</th><th>Rakip Bakkal</th></tr>${satir}<tr class="top"><td>Bu maç</td><td>${g.m}</td><td>${g.t}</td></tr></table>
 <div>Toplam puanın: <b class="kalem">${g.s}</b></div></div>
 ${sahne(a,b,n?[g.me.at(-1)+g.it.at(-1)]:[],g.bot)}<p id="msg" aria-live="polite">${g.msg}</p>`+(son?`<button onclick="ileri()">${g.i<4?'Sıradaki rakip':'Sonucu gör'}</button>`:`<button onclick="play('K')">Fiyatı koru</button><button onclick="play('I')">Fiyatı indir</button>`)}
